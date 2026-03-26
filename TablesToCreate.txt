@@ -1,0 +1,59 @@
+CREATE TABLE [dbo].[habitantes](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[identificador] [int] NOT NULL,
+	[documento] [varchar](20) NOT NULL,
+ CONSTRAINT [pk_habitantes] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[reclamos](
+	[idReclamo] [int] IDENTITY(1,1) NOT NULL,
+	[documento] [varchar](20) NOT NULL,
+	[codigo] [int] NOT NULL,
+	[ubicacion] [varchar](300) NULL,
+	[identificador] [int] NULL,
+	[descripcion] [varchar](1000) NULL,
+	[idTipoReclamo] [int] NOT NULL,
+	[estado] [varchar](20) NOT NULL,
+ CONSTRAINT [pk_reclamos] PRIMARY KEY CLUSTERED 
+(
+	[idReclamo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[reclamos]  WITH CHECK ADD  CONSTRAINT [fk_raclamo_edificio] FOREIGN KEY([codigo])
+REFERENCES [dbo].[edificios] ([codigo])
+GO
+
+ALTER TABLE [dbo].[reclamos] CHECK CONSTRAINT [fk_raclamo_edificio]
+GO
+
+ALTER TABLE [dbo].[reclamos]  WITH CHECK ADD  CONSTRAINT [fk_raclamo_persona] FOREIGN KEY([documento])
+REFERENCES [dbo].[personas] ([documento])
+GO
+
+ALTER TABLE [dbo].[reclamos] CHECK CONSTRAINT [fk_raclamo_persona]
+GO
+
+ALTER TABLE [dbo].[reclamos]  WITH CHECK ADD  CONSTRAINT [fk_raclamo_tiposReclamo] FOREIGN KEY([idTipoReclamo])
+REFERENCES [dbo].[tiposReclamo] ([idTipoReclamo])
+GO
+
+ALTER TABLE [dbo].[reclamos] CHECK CONSTRAINT [fk_raclamo_tiposReclamo]
+GO
+
+CREATE TABLE [dbo].[login](
+	[idLogin] [int] IDENTITY(1,1) NOT NULL,
+	[documento] [varchar](20) NOT NULL,
+	[password] [varchar](20) NOT NULL,
+	[admin] [bit] NOT NULL,
+ CONSTRAINT [pkLogin] PRIMARY KEY CLUSTERED 
+(
+	[idLogin] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
